@@ -9,9 +9,9 @@ Use the connected Blue One MCP tools to translate the user's content and return 
 
 ## Choose the workflow
 
-Inspect the available Blue One tool descriptions and input schemas; tool prefixes differ between hosts. Use `translate_text` for text or an article URL. Use `translate_file` for an attached document, spreadsheet, presentation, PDF, or image. Use `translate_pdf_bilingual_reader` when the user wants side-by-side reading of a PDF. Supply only parameters supported by the connected server.
+Inspect the available Blue One tool descriptions and input schemas; tool prefixes differ between hosts. Use `translate_text` for text or an article URL. Use `translate_file` for an attached document, spreadsheet, presentation, PDF, or image. Supply only parameters supported by the connected server.
 
-For a file, use the original attachment's bytes so Blue One can preserve its structure. If the user requests text inside embedded images as well, use the tool's `do_image_translation` option and its current cost description. Follow the tool's PDF output options when the user asks for an editable document. The language code for Japanese is `ja`.
+For a file, use the original attachment's bytes so Blue One can preserve its structure. If the user requests text inside embedded images as well, use the tool's `do_image_translation` option and its current cost description. The language code for Japanese is `ja`.
 
 If no Blue One tools are available, explain how to connect the bundled connector and sign in. Read [connection and error handling](references/troubleshooting.md) when connection, transfer, or translation fails. `list_jobs` with `limit: 1` is a read-only way to check MCP access; it cannot confirm the selected team's name or credit balance.
 
@@ -33,7 +33,7 @@ If no Blue One tools are available, explain how to connect the bundled connector
    python3 scripts/transfer.py download --ticket /path/to/status.json --output /path/to/translated.pptx
    ```
 
-   The helper defaults to `download_url`; use `--field docx_download_url` for a reader's DOCX. Choose a writable output path appropriate to the host. Present that downloaded file using the host's file presentation mechanism. A URL alone or a locally reconstructed document is not a verified Blue One artifact.
+   The helper defaults to `download_url`; use `--field docx_download_url` for the DOCX of an earlier bilingual reader job. Choose a writable output path appropriate to the host. Present that downloaded file using the host's file presentation mechanism. A URL alone or a locally reconstructed document is not a verified Blue One artifact.
 
 If a download URL expires or has already been used, request fresh URLs for the **same job** with `get_job_status`. For a failed upload, obtain a new upload ticket before another attempt; confirm the file and network conditions first. Stop if the same cause persists and give the user the next useful action.
 
